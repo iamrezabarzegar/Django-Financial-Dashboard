@@ -46,7 +46,7 @@ where the sums run over payments whose type title is exactly `incoming` or `outg
 
 The project report describes checks with fictional data on a new SQLite database: uploading a four-row workbook twice left four payments; a workbook whose second row had an unknown payment type reported failure but kept its first row; and incoming payments of 120.50 and 20.00 against an outgoing 45.25 gave a net of 95.25, with a payment of another type left out.
 
-On 11 December 2026 I set the project up from scratch with Python 3.11 and Django 5.1.4: `manage.py check` found no issues, `migrate` built the database from the migrations, `load_demo_data` added 10 people, 2 courses, 23 payments and 32 installments, and every page above rendered after signing in with a staff account. Without signing in, the dashboard redirected to the sign-in page.
+On 11 December 2026 I set the project up from scratch with Python 3.11 and Django 5.1.4: `manage.py check` found no issues, `migrate` built the database from the migrations, `load_demo_data` added 10 people, 2 courses, 23 payments and 32 installments, and every page above rendered after signing in with a staff account. Without signing in, the dashboard redirected to the sign-in page. Django 5.1.4 and sqlparse 0.5.2 have published security advisories, so I then moved the pins to Django 5.2.20, the long-term support release, and sqlparse 0.6.1. With them, the same setup passed again, and all 23 staff pages and data feeds answered with status 200 after signing in.
 
 ## Running it
 
